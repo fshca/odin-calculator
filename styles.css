@@ -1,0 +1,21 @@
+.div-display, .div-digits, .div-operations, .div-row 
+{
+  display: flex;
+}
+
+.btn-digit, .btn-operation 
+{
+  flex: 1;
+  height: 50px;
+}
+
+.div-display {
+  height: 100px;
+  font-size: 125%;
+  align-items: center;
+  justify-content: center;
+}
+
+.div-digits {
+  flex-direction: column;
+}
