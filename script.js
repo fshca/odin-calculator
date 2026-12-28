@@ -22,7 +22,10 @@ function callbackClickBtnOperation(event) {
         .target
         .textContent;
 
-    if(btnText === "CLEAR") {
+    if(btnText === "DEL") {
+        eventDel();
+    }
+    else if(btnText === "CLEAR") {
         eventClear();
     }
     else if(btnText === '=') {
@@ -31,6 +34,21 @@ function callbackClickBtnOperation(event) {
     else if ((divDisplay.textContent != '0') && (operator === '')) {
         eventOperation(btnText);
     }
+}
+
+function eventDel() {
+    let textDisplay = divDisplay.textContent;
+
+    textDisplay = textDisplay.slice(
+        0, 
+        textDisplay.length - 1
+    );
+
+    if(textDisplay === '') {
+        textDisplay = '0';
+    }
+
+    divDisplay.textContent = textDisplay;
 }
 
 function eventClear() {
