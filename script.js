@@ -46,8 +46,16 @@ function eventEqual() {
     );
 
     if(number) {
+        // Calculate
         b = number;
-        divDisplay.textContent = operate();
+        a = operate(); 
+
+        // Display
+        divDisplay.textContent = a;
+
+        // Prepare for next calculations
+        b = 0;
+        operator = '';
     }
 }
 
