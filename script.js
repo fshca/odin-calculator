@@ -1,5 +1,7 @@
 // INTERFACE
 
+const POS_SECOND = 2;
+
 const btnDigits = document.querySelectorAll(".btn-digit");
 const btnOperations = document.querySelectorAll(".btn-operation");
 
@@ -31,23 +33,29 @@ function callbackClickBtnOperation(event) {
     else if(btnText === '=') {
         eventEqual();
     }
-    else if ((divDisplay.textContent != '0') && (operator === '')) {
+    else if (divDisplay.textContent != '0') {
         eventOperation(btnText);
     }
 }
 
 function eventDel() {
     let textDisplay = divDisplay.textContent;
+    let pos_del = textDisplay.length - 1;
+    let value_delete = textDisplay[pos_del];
 
-    textDisplay = textDisplay.slice(
-        0, 
-        textDisplay.length - 1
-    );
+    if(value_delete === ' ') { 
+        // We are deleting an operator
+        pos_del -= 2;
+        value_delete = textDisplay[pos_del];
+        operator = '';
+    }
+
+    textDisplay = textDisplay.slice(0, pos_del);
 
     if(textDisplay === '') {
         textDisplay = '0';
     }
-
+    
     divDisplay.textContent = textDisplay;
 }
 
@@ -58,10 +66,9 @@ function eventClear() {
     operator = '';
 }
 
+// Return true if there is a valid input
 function eventEqual() {
-    let number = Number.parseFloat(
-        getSecondNumber()
-    );
+    let number = getNumber(POS_SECOND);
 
     if(number) {
         // Calculate
@@ -74,10 +81,22 @@ function eventEqual() {
         // Prepare for next calculations
         b = 0;
         operator = '';
+
+        return true;
     }
+
+    return false;
 }
 
 function eventOperation(btnText) {
+    if(operator != '') {
+        const valid_input = eventEqual();
+
+        if(!valid_input) {
+            return;
+        }
+    }
+
     a = Number.parseFloat(
         divDisplay.textContent
     );
@@ -86,14 +105,21 @@ function eventOperation(btnText) {
     divDisplay.textContent += ` ${btnText} `;
 }
 
-function getSecondNumber() {
-    const POS_NUM = 2;
-
+function getNumber(pos) {
     let values = divDisplay
         .textContent
         .split(' ');
 
-    return values[POS_NUM];
+    return Number.parseFloat(
+        values[pos]
+    );
+}
+
+function isOperator(btnText) {
+    return btnText === '+' ||
+        btnText === '-' ||
+        btnText === '*' ||
+        btnText === '/';
 }
 
 for(btn of btnDigits) {
