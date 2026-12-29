@@ -1,22 +1,24 @@
-// INTERFACE
-
-const POS_SECOND = 2;
-
 const btnDigits = document.querySelectorAll(".btn-digit");
 const btnOperations = document.querySelectorAll(".btn-operation");
 
 let divDisplay = document.querySelector(".div-display");
 
+// CALLBACKS
+
 function callbackClickBtnDigit(event) {
-    const digit = event
+    const btnText = event
         .target
         .textContent;
 
     if(divDisplay.textContent === '0') {
         divDisplay.textContent = "";
     }
-
-    divDisplay.textContent += digit;
+    if((btnText === '.') && !dotAllowed()) {
+        // Number has already a dot
+       return;
+    }
+ 
+    divDisplay.textContent += btnText;
 }
 
 function callbackClickBtnOperation(event) {
@@ -37,6 +39,8 @@ function callbackClickBtnOperation(event) {
         eventOperation(btnText);
     }
 }
+
+// EVENTS
 
 function eventDel() {
     let textDisplay = divDisplay.textContent;
@@ -68,6 +72,8 @@ function eventClear() {
 
 // Return true if there is a valid input
 function eventEqual() {
+    const POS_SECOND = 2;
+    
     let number = getNumber(POS_SECOND);
 
     if(number) {
@@ -106,6 +112,8 @@ function eventOperation(btnText) {
     divDisplay.textContent += ` ${btnText} `;
 }
 
+// HELPER FUNCTIONS
+
 function getNumber(pos) {
     let values = divDisplay
         .textContent
@@ -123,6 +131,25 @@ function isOperator(btnText) {
         btnText === '/';
 }
 
+function dotAllowed() {
+    const [num1, , num2] = divDisplay
+        .textContent
+        .split(' ');
+
+    if(num2) {
+        if(num2.includes('.')) {
+            return false;
+        }
+
+        return true;
+    }
+    else if(num1 && num1.includes('.')){
+        return false;
+    }
+
+    return true;
+}
+
 for(btn of btnDigits) {
     btn.addEventListener("click", callbackClickBtnDigit);
 }
@@ -131,7 +158,7 @@ for(btn of btnOperations) {
     btn.addEventListener("click", callbackClickBtnOperation);
 }
 
-// FUNCTIONALITY
+// LOGIC
 
 let a = 0;
 let b = 0;
