@@ -76,7 +76,7 @@ function eventEqual() {
     
     let number = getNumber(POS_SECOND);
 
-    if(number) {
+    if(number || (number === 0)) {
         // Calculate
         b = number;
         a = operate(); 
@@ -177,6 +177,12 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
+    if(b === 0) {
+        alert("Division by zero is undifined");
+        
+        return 0;
+    }
+
     return a / b;
 }
 
