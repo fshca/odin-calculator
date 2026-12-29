@@ -93,6 +93,7 @@ function eventOperation(btnText) {
         const valid_input = eventEqual();
 
         if(!valid_input) {
+            // Avoid to have multiple operators together.
             return;
         }
     }
